@@ -37,5 +37,5 @@ app.include_router(api_router, prefix="/api/v1")
 if __name__ == "__main__":
     import uvicorn
 
-    Utils.log(f"Kurovault is up and running on port 3000...")
+    Utils.log(f"Kurovault is up and running on port 8000...")
     uvicorn.run("app.main:app", reload=True)

@@ -6,11 +6,11 @@ from app.core.settings.settings import settings
 
 redis_pool = ConnectionPool.from_url(
     settings.REDIS_URL,
-    max_connection=50,
+    max_connections=50,
     decode_responses=False,
     health_check_interval=30,
-    socker_timeout=5.0,
-    socker_connection_timeout=5.0,
+    socket_timeout=5.0,
+    socket_connect_timeout=5.0,
 )
 
 redis_client = Redis(connection_pool=redis_pool)
