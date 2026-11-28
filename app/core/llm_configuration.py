@@ -1,11 +1,16 @@
 from functools import lru_cache
-from langchain_nvidia_ai_endpoints import ChatNVIDIA
+from langchain_nvidia_ai_endpoints import ChatNVIDIA, NVIDIAEmbeddings
 from langchain_core.messages import BaseMessage
 
 
 @lru_cache(maxsize=1)
 def get_chat_model() -> ChatNVIDIA:
     return ChatNVIDIA(model="nvidia/nemotron-3-ultra-550b-a55b")
+
+
+@lru_cache(maxsize=1)
+def get_embedding_model() -> NVIDIAEmbeddings:
+    return NVIDIAEmbeddings(model="nvidia/nemotron-3-ultra-550b-a55b", truncate="END")
 
 
 def extract_text_from_message(message: BaseMessage) -> str:
